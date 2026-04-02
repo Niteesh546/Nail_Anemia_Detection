@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (large files — not committed)
+data/raw/
+data/embeddings.npz
+data/cnn_embeddings.npz
+
+# Model checkpoints (large files)
+checkpoints/*.joblib
+deployment/app/mlp_model.joblib
+deployment/app/feature_scaler.joblib
+
+# Logs
+*.log
+runs/
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/

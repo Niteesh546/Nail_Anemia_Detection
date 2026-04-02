@@ -1,0 +1,6 @@
+image_path,label,patient_id
+raw/anemic/P001_01.jpg,1,P001
+raw/anemic/P001_02.jpg,1,P001
+raw/anemic/P002_01.jpg,1,P002
+raw/normal/P100_01.jpg,0,P100
+raw/normal/P100_02.jpg,0,P100
