@@ -198,7 +198,7 @@ def extract_handcrafted_features(image: Image.Image) -> np.ndarray:
     features.append(redness_index.mean())
     features.append(redness_index.std())
 
-    r_dominance = (r > g).astype(float) & (r > b).astype(float)
+    r_dominance = ((r > g) & (r > b)).astype(float)
     features.append(r_dominance.mean())
 
     # ── Colour ratios ────────────────────────────

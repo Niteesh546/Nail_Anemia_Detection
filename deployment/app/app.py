@@ -92,22 +92,26 @@ def extract_features(image: Image.Image) -> np.ndarray:
     features.append(white.mean())
     pink = (r > 150) & (g < 180) & (b < 180) & (r > g) & (r > b)
     features.append(pink.mean())
-    features.append(white.sum() / (white.sum() + pink.sum() + 1e-8))
+    white_count = white.sum()
+    pink_count = pink.sum()
+    features.append(white_count / (white_count + pink_count + 1e-8))
 
     # Redness
     features.extend([r.mean(), r.std(), np.median(r)])
     rgb_sum = r + g + b + 1e-8
     ri = r / rgb_sum
     features.extend([ri.mean(), ri.std()])
-    features.append(((r > g).astype(float) * (r > b).astype(float)).mean())
+    r_dominance = ((r > g) & (r > b)).astype(float)
+    features.append(r_dominance.mean())
 
     # Colour ratios
     rg = r / (g + 1e-8)
     rb = r / (b + 1e-8)
     features.extend([rg.mean(), rg.std(), rb.mean(), rb.std()])
-    hb = r / (g + b + 1e-8)
-    features.extend([hb.mean(), hb.std()])
-    features.append((b / (r + g + 1e-8)).mean())
+    hb_proxy = r / (g + b + 1e-8)
+    features.extend([hb_proxy.mean(), hb_proxy.std()])
+    cyanosis = b / (r + g + 1e-8)
+    features.append(cyanosis.mean())
 
     # Saturation
     features.extend([

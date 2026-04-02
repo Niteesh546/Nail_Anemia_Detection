@@ -26,7 +26,7 @@ from sklearn.preprocessing import StandardScaler
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 
-def create_synthetic_data(n_samples=500, n_features=68, seed=42):
+def create_synthetic_data(n_samples=500, n_features=64, seed=42):
     """Create synthetic training data mimicking nail colour features."""
     rng = np.random.default_rng(seed)
 
@@ -50,7 +50,7 @@ def main():
     print("Creating demo model for deployment testing...\n")
 
     # Generate synthetic data
-    X, y = create_synthetic_data(n_samples=500, n_features=68)
+    X, y = create_synthetic_data(n_samples=500, n_features=64)
     print(f"Synthetic data: {X.shape[0]} samples, {X.shape[1]} features")
     print(f"Class distribution: {dict(zip(*np.unique(y, return_counts=True)))}")
 
